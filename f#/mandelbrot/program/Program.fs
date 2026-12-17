@@ -63,7 +63,7 @@ let main args =
         if i<size then
             ptrSet pcrbi (nativeint i) (value*invN-onePtFive)
             loop (i+2) (value+step)
-    Vector [|0.0;1.0;0.0;0.0;0.0;0.0;0.0;0.0|] |> loop 0
+    Vector<float>([|0.0;1.0;0.0;0.0;0.0;0.0;0.0;0.0|]) |> loop 0
     Parallel.For(0, size, fun y ->
         let ciby = NativePtr.get pcrb y+0.5
         for x = 0 to lineLength-1 do
